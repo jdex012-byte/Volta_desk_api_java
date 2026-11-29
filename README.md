@@ -4,7 +4,7 @@ API REST para gerenciamento de equipes técnicas, motos e ocorrências de campo 
 
 ## Tecnologias
 
-- Java 17
+- Java 25 (LTS)
 - Spring Boot 4.0.10
 - Spring Web MVC
 - Spring Data JPA / Hibernate
@@ -314,7 +314,7 @@ Os registros começam com IDs a partir de `1`, mas não devem ser considerados e
 
 ### Pré-requisitos
 
-- JDK 17 ou superior
+- JDK 25 ou superior
 - Porta `8080` disponível
 
 ### Executar com Maven Wrapper
