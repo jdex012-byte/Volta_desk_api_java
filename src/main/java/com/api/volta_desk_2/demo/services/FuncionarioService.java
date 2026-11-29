@@ -8,6 +8,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.api.volta_desk_2.demo.dto.FuncionarioDTO;
 import com.api.volta_desk_2.demo.entities.Chefe;
 import com.api.volta_desk_2.demo.entities.Funcionario;
 import com.api.volta_desk_2.demo.repositories.ChefeRepository;
@@ -34,28 +35,27 @@ return obj.orElseThrow(() -> new ResourceNotFoundException(id));
 }
 
 @Transactional
-public Funcionario insert(Funcionario obj) {
+public Funcionario insert(FuncionarioDTO dto) {
+Funcionario obj = new Funcionario(null, dto.nome(), dto.matricula(), dto.especialidade(), null);
 obj.setId(null);
-if (obj.getChefe() != null && obj.getChefe().getId() != null) {
-Chefe chefe = chefeRepository.findById(obj.getChefe().getId())
-.orElseThrow(() -> new ResourceNotFoundException(obj.getChefe().getId()));
+if (dto.chefeId() != null) {
+Chefe chefe = chefeRepository.findById(dto.chefeId())
+.orElseThrow(() -> new ResourceNotFoundException(dto.chefeId()));
 obj.setChefe(chefe);
 }
 return repository.save(obj);
 }
 
 @Transactional
-public Funcionario update(Long id, Funcionario obj) {
+public Funcionario update(Long id, FuncionarioDTO dto) {
 Funcionario entity = findById(id);
-entity.setNome(obj.getNome());
-entity.setMatricula(obj.getMatricula());
-entity.setEspecialidade(obj.getEspecialidade());
-if (obj.getChefe() != null && obj.getChefe().getId() != null) {
-Chefe chefe = chefeRepository.findById(obj.getChefe().getId())
-.orElseThrow(() -> new ResourceNotFoundException(obj.getChefe().getId()));
+entity.setNome(dto.nome());
+entity.setMatricula(dto.matricula());
+entity.setEspecialidade(dto.especialidade());
+if (dto.chefeId() != null) {
+Chefe chefe = chefeRepository.findById(dto.chefeId())
+.orElseThrow(() -> new ResourceNotFoundException(dto.chefeId()));
 entity.setChefe(chefe);
-} else {
-entity.setChefe(null);
 }
 return repository.save(entity);
 }

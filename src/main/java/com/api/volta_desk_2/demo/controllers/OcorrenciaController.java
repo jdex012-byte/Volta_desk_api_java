@@ -16,9 +16,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.api.volta_desk_2.demo.dto.OcorrenciaDTO;
 import com.api.volta_desk_2.demo.entities.Ocorrencia;
 import com.api.volta_desk_2.demo.entities.enums.StatusOcorrencia;
 import com.api.volta_desk_2.demo.services.OcorrenciaService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/ocorrencias")
@@ -41,7 +44,7 @@ public class OcorrenciaController {
     }
 
     @PostMapping
-    public ResponseEntity<Ocorrencia> insert(@RequestBody Ocorrencia ocorrencia) {
+    public ResponseEntity<Ocorrencia> insert(@Valid @RequestBody OcorrenciaDTO ocorrencia) {
         Ocorrencia saved = service.insert(ocorrencia);
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}")
                 .buildAndExpand(saved.getId()).toUri();
@@ -49,7 +52,8 @@ public class OcorrenciaController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Ocorrencia> update(@PathVariable Long id, @RequestBody Ocorrencia ocorrencia) {
+    public ResponseEntity<Ocorrencia> update(
+            @PathVariable Long id, @Valid @RequestBody OcorrenciaDTO ocorrencia) {
         return ResponseEntity.ok(service.update(id, ocorrencia));
     }
 

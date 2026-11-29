@@ -14,8 +14,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.api.volta_desk_2.demo.dto.ChefeDTO;
 import com.api.volta_desk_2.demo.entities.Chefe;
 import com.api.volta_desk_2.demo.services.ChefeService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/chefes")
@@ -38,7 +41,7 @@ public class ChefeController {
     }
 
     @PostMapping
-    public ResponseEntity<Chefe> insert(@RequestBody Chefe chefe) {
+    public ResponseEntity<Chefe> insert(@Valid @RequestBody ChefeDTO chefe) {
         Chefe saved = service.insert(chefe);
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}")
                 .buildAndExpand(saved.getId()).toUri();
@@ -46,7 +49,7 @@ public class ChefeController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Chefe> update(@PathVariable Long id, @RequestBody Chefe chefe) {
+    public ResponseEntity<Chefe> update(@PathVariable Long id, @Valid @RequestBody ChefeDTO chefe) {
         return ResponseEntity.ok(service.update(id, chefe));
     }
 

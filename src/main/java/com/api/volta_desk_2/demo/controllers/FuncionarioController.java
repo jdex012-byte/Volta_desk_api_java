@@ -14,8 +14,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.api.volta_desk_2.demo.dto.FuncionarioDTO;
 import com.api.volta_desk_2.demo.entities.Funcionario;
 import com.api.volta_desk_2.demo.services.FuncionarioService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/funcionarios")
@@ -38,7 +41,7 @@ public class FuncionarioController {
     }
 
     @PostMapping
-    public ResponseEntity<Funcionario> insert(@RequestBody Funcionario funcionario) {
+    public ResponseEntity<Funcionario> insert(@Valid @RequestBody FuncionarioDTO funcionario) {
         Funcionario saved = service.insert(funcionario);
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}")
                 .buildAndExpand(saved.getId()).toUri();
@@ -46,7 +49,8 @@ public class FuncionarioController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Funcionario> update(@PathVariable Long id, @RequestBody Funcionario funcionario) {
+    public ResponseEntity<Funcionario> update(
+            @PathVariable Long id, @Valid @RequestBody FuncionarioDTO funcionario) {
         return ResponseEntity.ok(service.update(id, funcionario));
     }
 

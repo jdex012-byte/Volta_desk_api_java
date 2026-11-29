@@ -8,6 +8,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.api.volta_desk_2.demo.dto.MotoDTO;
 import com.api.volta_desk_2.demo.entities.Moto;
 import com.api.volta_desk_2.demo.repositories.MotoRepository;
 import com.api.volta_desk_2.demo.services.exceptions.DatabaseException;
@@ -29,19 +30,24 @@ return obj.orElseThrow(() -> new ResourceNotFoundException(id));
 }
 
 @Transactional
-public Moto insert(Moto obj) {
+public Moto insert(MotoDTO dto) {
+Moto obj = new Moto(null, dto.placa(), dto.modelo(), dto.ano(), dto.disponivel());
 obj.setId(null);
 return repository.save(obj);
 }
 
 @Transactional
-public Moto update(Long id, Moto obj) {
+public Moto update(Long id, MotoDTO dto) {
 Moto entity = findById(id);
-entity.setPlaca(obj.getPlaca());
-entity.setModelo(obj.getModelo());
-entity.setAno(obj.getAno());
-entity.setDisponivel(obj.getDisponivel());
+entity.setPlaca(dto.placa());
+entity.setModelo(dto.modelo());
+entity.setAno(dto.ano());
+entity.setDisponivel(dto.disponivel());
 return repository.save(entity);
+}
+
+public List<Moto> findDisponiveis() {
+return repository.findByDisponivelTrue();
 }
 
 @Transactional

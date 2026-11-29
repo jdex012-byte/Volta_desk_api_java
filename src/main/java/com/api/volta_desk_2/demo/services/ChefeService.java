@@ -8,6 +8,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.api.volta_desk_2.demo.dto.ChefeDTO;
 import com.api.volta_desk_2.demo.entities.Chefe;
 import com.api.volta_desk_2.demo.repositories.ChefeRepository;
 import com.api.volta_desk_2.demo.services.exceptions.DatabaseException;
@@ -29,17 +30,18 @@ return obj.orElseThrow(() -> new ResourceNotFoundException(id));
 }
 
 @Transactional
-public Chefe insert(Chefe obj) {
+public Chefe insert(ChefeDTO dto) {
+Chefe obj = new Chefe(null, dto.nome(), dto.email(), dto.telefone());
 obj.setId(null);
 return repository.save(obj);
 }
 
 @Transactional
-public Chefe update(Long id, Chefe obj) {
+public Chefe update(Long id, ChefeDTO dto) {
 Chefe entity = findById(id);
-entity.setNome(obj.getNome());
-entity.setEmail(obj.getEmail());
-entity.setTelefone(obj.getTelefone());
+entity.setNome(dto.nome());
+entity.setEmail(dto.email());
+entity.setTelefone(dto.telefone());
 return repository.save(entity);
 }
 

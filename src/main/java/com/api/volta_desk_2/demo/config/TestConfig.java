@@ -47,7 +47,7 @@ Funcionario f1 = new Funcionario(null, "Marcos Silva", "MAT-101", "Hidraulica", 
 Funcionario f2 = new Funcionario(null, "Rafael Costa", "MAT-102", "Eletrica", c1);
 funcionarioRepository.saveAll(Arrays.asList(f1, f2));
 
-Moto m1 = new Moto(null, "GIR-9A02", "Honda CG 160 Titan", 2024, true);
+Moto m1 = new Moto(null, "GIR-9A02", "Honda CG 160 Titan", 2024, false);
 Moto m2 = new Moto(null, "VLT-4B18", "Yamaha Fazer 150", 2023, true);
 motoRepository.saveAll(Arrays.asList(m1, m2));
 

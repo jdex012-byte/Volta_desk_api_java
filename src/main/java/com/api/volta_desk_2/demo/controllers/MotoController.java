@@ -14,8 +14,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.api.volta_desk_2.demo.dto.MotoDTO;
 import com.api.volta_desk_2.demo.entities.Moto;
 import com.api.volta_desk_2.demo.services.MotoService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/motos")
@@ -32,13 +35,18 @@ public class MotoController {
         return ResponseEntity.ok(service.findAll());
     }
 
+    @GetMapping("/disponiveis")
+    public ResponseEntity<List<Moto>> findDisponiveis() {
+        return ResponseEntity.ok(service.findDisponiveis());
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<Moto> findById(@PathVariable Long id) {
         return ResponseEntity.ok(service.findById(id));
     }
 
     @PostMapping
-    public ResponseEntity<Moto> insert(@RequestBody Moto moto) {
+    public ResponseEntity<Moto> insert(@Valid @RequestBody MotoDTO moto) {
         Moto saved = service.insert(moto);
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}")
                 .buildAndExpand(saved.getId()).toUri();
@@ -46,7 +54,7 @@ public class MotoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Moto> update(@PathVariable Long id, @RequestBody Moto moto) {
+    public ResponseEntity<Moto> update(@PathVariable Long id, @Valid @RequestBody MotoDTO moto) {
         return ResponseEntity.ok(service.update(id, moto));
     }
 
