@@ -3,6 +3,7 @@ package com.api.volta_desk_2.demo.services;
 import java.time.Instant;
 import java.util.List;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,6 +14,7 @@ import com.api.volta_desk_2.demo.entities.enums.StatusOcorrencia;
 import com.api.volta_desk_2.demo.repositories.FuncionarioRepository;
 import com.api.volta_desk_2.demo.repositories.MotoRepository;
 import com.api.volta_desk_2.demo.repositories.OcorrenciaRepository;
+import com.api.volta_desk_2.demo.services.exceptions.DatabaseException;
 import com.api.volta_desk_2.demo.services.exceptions.ResourceNotFoundException;
 
 @Service
@@ -62,8 +64,15 @@ public class OcorrenciaService {
 
     @Transactional
     public void delete(Long id) {
-        Ocorrencia entity = findById(id);
-        repository.delete(entity);
+        if (!repository.existsById(id)) {
+            throw new ResourceNotFoundException(id);
+        }
+        try {
+            repository.deleteById(id);
+            repository.flush();
+        } catch (DataIntegrityViolationException e) {
+            throw new DatabaseException("Violacao de integridade referencial");
+        }
     }
 
     @Transactional
