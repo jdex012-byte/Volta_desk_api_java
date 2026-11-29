@@ -1,0 +1,48 @@
+package com.api.volta_desk_2.demo.services;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.api.volta_desk_2.demo.entities.Chefe;
+import com.api.volta_desk_2.demo.repositories.ChefeRepository;
+import com.api.volta_desk_2.demo.services.exceptions.ResourceNotFoundException;
+
+@Service
+public class ChefeService {
+
+@Autowired
+private ChefeRepository repository;
+
+public List<Chefe> findAll() {
+return repository.findAll();
+}
+
+public Chefe findById(Long id) {
+Optional<Chefe> obj = repository.findById(id);
+return obj.orElseThrow(() -> new ResourceNotFoundException(id));
+}
+
+@Transactional
+public Chefe insert(Chefe obj) {
+obj.setId(null);
+return repository.save(obj);
+}
+
+@Transactional
+public Chefe update(Long id, Chefe obj) {
+Chefe entity = findById(id);
+entity.setNome(obj.getNome());
+entity.setEmail(obj.getEmail());
+entity.setTelefone(obj.getTelefone());
+return repository.save(entity);
+}
+
+@Transactional
+public void delete(Long id) {
+repository.delete(findById(id));
+}
+}
